@@ -1,0 +1,65 @@
+name: Verified Pages deployment
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  verify-build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'dosgordosjuegan/gordoshex'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@10.9.2
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:app
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+      - name: Build production artifact for the repository subpath
+        run: |
+          npm run build:app -- --base=/gordoshex/
+          cp LICENSE browser-dist/LICENSE
+      - name: Verify the exact Pages artifact without a SPA fallback
+        run: npx playwright test --config playwright.pages.config.ts
+      - name: Read existing Pages configuration (administrator enables it separately)
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          enablement: false
+      - name: Upload only the verified browser application
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: browser-dist
+          retention-days: 1
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'dosgordosjuegan/gordoshex'
+    needs: verify-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified artifact from this workflow run
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

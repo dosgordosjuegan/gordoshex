@@ -17,3 +17,9 @@ jobs:
       - run: npm run build:app
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
+      - name: Build project-subpath artifact
+        run: |
+          npm run build:app -- --base=/gordoshex/
+          cp LICENSE browser-dist/LICENSE
+      - name: Verify Pages artifact on a strict static subpath host
+        run: npx playwright test --config playwright.pages.config.ts

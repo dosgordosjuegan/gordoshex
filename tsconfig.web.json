@@ -12,6 +12,8 @@
     "playwright.config.ts",
     "browser/**/*.ts",
     "vite.benchmark.config.ts",
-    "benchmarks/**/*.ts"
+    "benchmarks/**/*.ts",
+    "playwright.pages.config.ts",
+    "browser-pages/**/*.ts"
   ]
 }

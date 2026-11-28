@@ -1,0 +1,36 @@
+name: Bug report / Reportar un error
+description: Report an application problem with reproducible steps. / Describe un problema reproducible.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please omit personal information. Screenshots and exact axial coordinates (q,r) help.
+        No incluyas información personal. Ayudan las capturas y coordenadas axiales exactas (q,r).
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device / Navegador y dispositivo
+      description: Browser/version, OS and desktop/mobile; no personal details. / Navegador y versión, sistema y equipo o móvil; sin datos personales.
+      placeholder: Firefox 159, Linux, desktop / Android, Chrome, móvil
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and board configuration / Pasos y configuración del tablero
+      description: Include ruleset, origin/target (q,r), contents, range cap and language. / Incluye reglas, origen/objetivo (q,r), contenido, límite de alcance e idioma.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior / Resultado observado
+      description: Include error text or a cropped screenshot if useful. / Incluye el error o una captura recortada si ayuda.
+    validations:
+      required: true
