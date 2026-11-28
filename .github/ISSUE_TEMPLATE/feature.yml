@@ -1,0 +1,26 @@
+name: Feature suggestion / Sugerir una mejora
+description: Explain a user need and a focused proposal. / Explica una necesidad y una propuesta concreta.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggestions are discussion, not commitments to expand the supported rules. Please omit personal information.
+        Las sugerencias se discuten; no comprometen a ampliar las reglas compatibles. No incluyas información personal.
+  - type: textarea
+    id: problem
+    attributes:
+      label: User need / Necesidad
+      description: What task is difficult today? / ¿Qué tarea resulta difícil actualmente?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Focused proposal / Propuesta concreta
+      description: Explain the benefit; examples or annotated screenshots are welcome. / Explica el beneficio; puedes incluir ejemplos o capturas anotadas.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or constraints / Alternativas o restricciones

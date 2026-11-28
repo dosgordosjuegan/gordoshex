@@ -1,0 +1,36 @@
+name: Game-rule correction / Corrección de reglas
+description: Compare a result with an authoritative rule source. / Contrasta un resultado con una fuente oficial.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Supported Memoir content currently targets the refreshed 2025 subset. Calculator conventions are documented separately from official rulings. Do not include personal information.
+        Memoir admite actualmente un subconjunto de la edición renovada de 2025. Las convenciones de la calculadora se distinguen de las reglas oficiales. No incluyas información personal.
+  - type: input
+    id: edition
+    attributes:
+      label: Game, edition and ruleset / Juego, edición y reglas seleccionadas
+      placeholder: Memoir '44 refreshed 2025, memoir44.refresh2025 v1
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Official source / Fuente oficial
+      description: URL, document/version/date, page/section and rule. Community discussions alone are not authoritative. / URL, documento/versión/fecha, página/sección y regla; una discusión comunitaria por sí sola no es una fuente oficial.
+    validations:
+      required: true
+  - type: textarea
+    id: board
+    attributes:
+      label: Exact configuration / Configuración exacta
+      description: Axial origin/target, cells/holes, terrain, installations, units/sides, range; screenshots help. / Origen/objetivo axiales, casillas/huecos, terreno, instalaciones, unidades/bandos y alcance; puedes añadir capturas.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Expected versus observed / Resultado esperado frente al observado
+      description: Distinguish physical LOS, range and artillery exemption. / Distingue línea de visión física, alcance y exención de Artillería.
+    validations:
+      required: true

@@ -1,41 +1,199 @@
-# GordosHex
+# GordosHex v0.1.0
 
-Freely accessible browser tools for hexagonal tabletop games, developed by **Dos Gordos Juegan**.
+An independent, open-source line-of-sight and range calculator for hexagonal
+tabletop games, by **[Dos Gordos Juegan](https://www.youtube.com/@DosGordosJuegan)**.
+English and Spanish · desktop and mobile layouts · no account or backend.
 
-Repository: [dosgordosjuegan/gordoshex](https://github.com/dosgordosjuegan/gordoshex).
-Channel: [Dos Gordos Juegan](https://www.youtube.com/@DosGordosJuegan).
+Calculadora independiente y de código abierto de línea de visión y alcance para
+juegos de mesa con hexágonos, de **Dos Gordos Juegan**. Interfaz en español e inglés,
+con diseños para escritorio y móvil; sin cuentas ni servidor de aplicación.
 
-The first tool calculates line of sight and lattice range. The first game-specific adapter supports an explicit subset of Memoir '44 refreshed 2025; see the [approved rules specification](docs/rulesets/memoir44.md) and [adapter API](docs/rulesets/memoir44-refresh2025.md). The interface supports English and Spanish on desktop and mobile browsers. Publication is deferred to M4. This is a focused calculator, not a general tabletop simulator.
+**Public app / Aplicación pública — PENDING deployment verification / PENDIENTE de verificar el despliegue:**
+[https://dosgordosjuegan.github.io/gordoshex/](https://dosgordosjuegan.github.io/gordoshex/)
 
-## Current status: M3C release candidate for review
+The publication PR must be approved and merged, Pages enabled, and the live site
+verified before this link is marked available or the final v0.1.0 tag/release is
+published. La publicación requiere aprobar el PR, activar Pages y verificar el
+sitio antes de anunciarlo como disponible o crear la etiqueta y versión finales.
 
-The accepted M1 exact geometry engine is joined by immutable board snapshots, pure board editing, axial/offset generators, three generic contact policies, independent range/LOS evaluation and a versioned scenario codec. All modules have zero runtime dependencies. The refreshed-2025 adapter adds categorical elevation, global sided boundary obstructions, exact blocker evidence and intrinsic unit range. The first browser application provides SVG board editing and exact generic visibility inspection; the supported Memoir '44 2025 subset now has its own graphical editing workspace. M3C adds complete English/Spanish resources, keyboard/focus and mobile improvements, project attribution, and cancellable cooperative evaluation. P1–P9 retain their approved semantics; M2A completes the underlying P10 version-1 scenario schema.
+![GordosHex: Memoir editor with separate range and physical LOS inspection / Editor de Memoir con alcance y línea de visión física separados](docs/screenshots/m3c-en-desktop.png)
 
-| Document                               | Contents                                                                                                |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| [Specification](docs/specification.md) | Scope, architecture, board model, ruleset policies, decision register and milestone gates               |
-| [Geometry](docs/geometry.md)           | Exact affine coordinates, rational clipping, complete enumeration, shared edges and simultaneous events |
-| [Testing](docs/testing.md)             | Independently checkable coordinate fixtures, mathematical properties and ruleset-specific tests         |
+Actual local production-build capture, not evidence of a live deployment.
+Captura real de una compilación local; no acredita un despliegue público.
+[Spanish desktop / Escritorio en español](docs/screenshots/m3c-es-desktop.png) ·
+[Mobile / Móvil](docs/screenshots/m3c-es-mobile.png)
 
-The documents distinguish agreed requirements, approved decisions, approval in principle, and open/deferred details. The specification's decision register owns approval status.
+## English
 
-## Architecture
+GordosHex edits finite hex boards, traces exact center-to-center sightlines and
+explains range and every relevant obstruction. Inspect exact contact intervals,
+stacked elements and simultaneous events. The initial 13 × 9 staggered board is a
+generic example, not a reproduction of the official Memoir battlefield.
 
-TypeScript, SVG, HTML, CSS, Vite and Vitest, with minimal dependencies. Mathematical geometry will run independently of the browser and game rules. The application will require no backend, database, authentication or proprietary runtime dependencies.
+### Quick start
 
-Boards will be arbitrary finite subsets of an infinite axial hexagonal lattice, including holes and disconnected regions. Exact geometry will include contacts with absent cells; rulesets will interpret those contacts. Ordered cell elements and canonical shared-edge features support game rules without introducing three-dimensional geometry.
+1. Open the app once deployment is verified, or [run it locally](#local-development--desarrollo-local). Choose English/Español in the header.
+2. Choose a generic contact policy or **Memoir '44 2025 · supported subset**. They
+   retain separate working boards in the current session.
+3. Generate a board, choose an editing mode and place obstacles or supported
+   terrain, units and installations. Choose an observer; Memoir needs a supported
+   unit in that cell.
+4. Click/tap a target to inspect independent range and physical LOS. Drag to pan;
+   use Fit board, +/− or the wheel to zoom. Touch drags do not paint accidentally.
+   Home/End, Page Up/Down and Enter/Space operate the board without a mouse;
+   arrows pan, Ctrl + arrows navigate axial neighbors, and Tab leaves the board.
 
-## Milestones
+**Boards are session-only. Refreshing or closing the page discards edited boards.
+Only an explicit language preference is saved.** There is no import/export UI.
 
-| Milestone | Reviewable outcome                                           |
-| --------- | ------------------------------------------------------------ |
-| M0        | Formal specification and mathematical contracts              |
-| M1        | Exact geometry library and tests                             |
-| M2        | Board model, visibility evaluation and replaceable rulesets  |
-| M3        | Interactive graphical application in English and Spanish     |
-| M4        | Publication on GitHub Pages and user/developer documentation |
+### Supported rules
 
-Use Node.js 22.13.1 and npm 10.9.2. Launch the calculator locally:
+Generic obstacles can be evaluated with three policies:
+
+- **Interior only:** strict interior intersections block.
+- **Interior + edge overlap:** interior and positive-length hexside overlap block.
+- **Any contact:** also includes isolated vertex contacts.
+
+Empty existing cells are transparent. Generic policies ignore endpoint obstacles
+and shared-edge markers, report all matching stacked obstacles, and retain absent
+cell contacts as transparent evidence. See the [full generic policies](docs/board-and-visibility.md).
+
+**Memoir '44 refreshed 2025 — supported subset:**
+
+- Terrain: Open, Forest, Hedgerow, Town, Church, Hill, River, Ocean, Beach, Bridge.
+- Installations: Bunker, Hedgehog, Sandbags, Wire, Sea wall.
+- Standard Infantry, Armor and Artillery; Allies and Axis.
+- Accepted categorical 2025 elevation and endpoint exceptions; exact obstruction
+  evidence. This does not model three-dimensional rays or legal deployment.
+
+After applying the adapter's exemptions, eligible interior obstructions block.
+Eligible boundary obstructions block when they occur on both sides anywhere along
+the sightline; their intervals need not overlap. Applying this sided-obstruction
+principle to **isolated vertices is a GordosHex modeling convention**, not an
+official publisher ruling. Positive-length contact with an absent intermediate
+cell invalidates Memoir LOS; an isolated absent vertex is ignored. These arbitrary-board
+hole policies are also calculator conventions. See the
+[supported rules and official sources](docs/rulesets/memoir44-refresh2025.md).
+
+### Physical LOS, range and artillery
+
+The inspector reports physical LOS and lattice range separately. Infantry and Armor
+have intrinsic maximum range 3; standard Artillery has 6. A finite user cap can
+reduce that maximum; **No additional range cap** does not mean unlimited weapon range.
+
+Memoir's green check means range and LOS requirements are satisfied. In-range
+Artillery with blocked physical LOS is green with an **A** annotation because of
+its ordinary-attack LOS exemption. The inspector still reports the physical
+obstructions, and the engine's `visible` boolean remains false. Out-of-range cells
+are gray without a prominent exemption badge. Invalid/failed results are diagnostic.
+**Neither green nor A certifies a legal attack.**
+
+### Limits
+
+- This is not exhaustive Memoir compatibility. Legacy rules, expansions, lakes,
+  terrain variants, special units and scenario-specific overrides are unsupported.
+- No movement, attack resolution, legal-attack assessment, scenario persistence,
+  import/export UI, accounts, advertising, analytics or application backend.
+- The browser admits at most 512 existing cells, with separate exact candidate
+  limits. Large populated boards can take seconds. Progress/cancellation improve
+  input opportunities, but individual queries and final rendering still pause.
+- Desktop/mobile layouts and modern Chromium, Firefox and Playwright WebKit are
+  tested. Physical devices and manual screen-reader coverage remain unverified;
+  no formal accessibility-compliance claim is made. Zoom in for precise touch editing.
+
+[Detailed user guide](docs/release-polish.md) · [Memoir editor guide](docs/memoir-editor.md)
+
+## Español
+
+GordosHex permite editar tableros finitos de hexágonos, trazar líneas exactas de
+centro a centro y explicar el alcance y todas las obstrucciones relevantes.
+La inspección muestra intervalos de contacto exactos, pilas de elementos y eventos
+simultáneos. El tablero inicial genérico de 13 × 9 no reproduce el campo de batalla
+oficial de Memoir.
+
+### Inicio rápido
+
+1. Abre la aplicación cuando se verifique el despliegue, o [ejecútala localmente](#local-development--desarrollo-local). Elige Español/English en el encabezado.
+2. Selecciona una política genérica o **Memoir '44 2025 · subconjunto compatible**.
+   Cada modo conserva su propio tablero durante la sesión.
+3. Genera el tablero y elige un modo de edición para colocar obstáculos, terrenos,
+   unidades e instalaciones compatibles. Elige un observador; en Memoir debe haber
+   una unidad compatible en esa casilla.
+4. Haz clic o toca un objetivo para inspeccionar el alcance y la línea de visión
+   física por separado. Arrastra para desplazar y usa Ajustar tablero, +/− o la
+   rueda para cambiar el zoom. Arrastrar con el dedo no pinta accidentalmente.
+   Inicio/Fin, Re Pág/Av Pág e Intro/Espacio permiten usar el tablero sin ratón;
+   las flechas desplazan, Ctrl + flechas recorre vecinos axiales y Tab sale del tablero.
+
+**Los tableros solo duran durante la sesión. Recargar o cerrar la página descarta
+los tableros editados. Solo se guarda la preferencia explícita de idioma.**
+No hay interfaz de importación/exportación.
+
+### Reglas compatibles
+
+Los obstáculos genéricos tienen tres políticas:
+
+- **Solo interior:** bloquean las intersecciones con el interior estricto.
+- **Interior y contacto con lado:** también bloquea el contacto de longitud positiva con un lado.
+- **Cualquier contacto:** incluye los contactos aislados con vértices.
+
+Las casillas existentes vacías son transparentes. Las políticas genéricas ignoran
+los obstáculos de los extremos y los marcadores de lado, muestran todos los
+obstáculos apilados que corresponden y conservan los contactos con casillas ausentes
+como evidencia transparente. [Políticas completas](docs/board-and-visibility.md).
+
+**Memoir '44, edición renovada de 2025 — subconjunto compatible:**
+
+- Terrenos: Campo abierto, Bosque, Setos, Pueblo, Iglesia, Colina, Río, Océano, Playa, Puente.
+- Instalaciones: Búnker, Erizo antitanque, Sacos de arena, Alambre de púas, Malecón.
+- Infantería, Blindados y Artillería estándar; Aliados y Eje.
+- Excepciones de elevación categórica de 2025 y de los extremos, con evidencia
+  exacta. No simula rayos tridimensionales ni valida despliegues legales.
+
+Tras aplicar las exenciones del adaptador, las obstrucciones interiores aplicables
+bloquean. Los contactos de borde aplicables bloquean si aparecen en ambos lados
+de la línea, aunque sus intervalos no coincidan. Aplicar este principio a los
+**vértices aislados es una convención de GordosHex**, no una resolución oficial de
+la editorial. Un contacto de longitud positiva con una casilla intermedia ausente
+invalida la línea de visión de Memoir; se ignora un único vértice ausente. Estas
+políticas sobre huecos en tableros arbitrarios también son convenciones de la calculadora.
+[Reglas compatibles y fuentes oficiales](docs/rulesets/memoir44-refresh2025.md).
+
+### Línea de visión física, alcance y Artillería
+
+La inspección separa línea de visión física y distancia de retícula. Infantería y
+Blindados tienen alcance máximo propio de 3; Artillería estándar, de 6. Un límite
+adicional puede reducirlo; **Sin límite adicional de alcance** no significa que el
+arma tenga alcance infinito.
+
+La marca verde de Memoir indica que se cumplen los requisitos de alcance y línea
+de visión. La Artillería dentro de alcance puede aparecer en verde con **A** aunque
+su línea de visión física esté bloqueada, por su exención para ataques ordinarios.
+La inspección conserva las obstrucciones físicas y el booleano `visible` del motor
+sigue siendo falso. Fuera de alcance se muestra gris sin una A destacada; los
+resultados no válidos o fallidos conservan su estado de diagnóstico.
+**Ni el verde ni la A certifican un ataque legal.**
+
+### Limitaciones
+
+- No hay compatibilidad exhaustiva con Memoir. No se admiten la edición anterior,
+  expansiones, lagos, variantes de terreno, unidades especiales ni ajustes de escenario.
+- No hay movimiento, resolución o validación legal de ataques, tableros guardados,
+  interfaz de importación/exportación, cuentas, publicidad, analítica ni servidor de aplicación.
+- El navegador admite hasta 512 casillas existentes, con límites independientes de
+  candidatos exactos. Un tablero grande puede tardar segundos. Hay progreso y
+  cancelación, pero una consulta individual o el renderizado final aún puede pausar la interfaz.
+- Se prueban diseños de escritorio/móvil y Chromium, Firefox y Playwright WebKit
+  modernos. No se han verificado dispositivos físicos ni sesiones manuales con
+  lectores de pantalla; no se afirma cumplimiento formal de accesibilidad.
+  Acerca el zoom para editar con precisión mediante gestos táctiles.
+
+[Guía de uso en español](docs/release-polish.md#instrucciones-rápidas-en-español) ·
+[Guía del editor de Memoir](docs/memoir-editor.md)
+
+## Local development / Desarrollo local
+
+Pinned toolchain / Herramientas fijadas: **Node.js 22.13.1, npm 10.9.2**.
 
 ```sh
 nvm use
@@ -43,75 +201,49 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Open the URL printed by Vite, normally `http://127.0.0.1:5173`. The initial
-13 × 9 staggered board is a generic example, not an official game battlefield.
-Choose an editing/inspection mode. Board, observer, policy and range edits
-automatically recalculate after a 150 ms debounce; **Evaluate all targets** remains
-available to refresh immediately. Drag from any cell, edge or background to pan
-(left/middle button, Space + drag, or touch); stationary clicks activate the mode. The target panel retains independent range,
-LOS, exact intervals and every blocker. Both orientations, zoom/pan, cell stacks
-and ignored shared-edge markers are supported. English and Spanish are available. The header selector saves only the language
-preference; changing language preserves the board, results and camera.
+Open / Abre `http://127.0.0.1:5173` (or Vite's printed URL / o la dirección que indique Vite).
 
 ```sh
-npm run check             # Types, all unit/property/oracle tests, lint, format, libraries
-npm run build:app         # Production browser build in browser-dist/
+npm run check       # Types, unit/property/oracle tests, lint, formatting, libraries
+npm run build:app   # Local production browser build / compilación local
 npm run preview -- --port 4173
 npx playwright install --with-deps chromium firefox webkit
-npm run test:browser      # Chromium suite plus EN/ES Firefox and WebKit release workflows
-npm run benchmark:app     # Reproducible whole-board evaluation and SVG measurements
+npm run test:browser
 ```
 
-See [application architecture, controls and limits](docs/interactive-app.md),
-[measured browser performance](docs/m3a-performance.md), and the
-[M3A completion report](docs/m3a-report.md). Generated boards/batches are limited
-to 512 cells, with a separate aggregate candidate budget and explicit failures.
-The existing `npm run benchmark` still measures standalone geometry. See the
-[M3C release guide (English / español)](docs/release-polish.md) for language,
-keyboard, touch and mobile instructions, and [responsive-evaluation measurements](docs/m3c-performance.md).
-Evaluation now yields in bounded chunks and publishes only complete current maps.
-Exact core/ruleset semantics and resource budgets are unchanged.
+`npm run build` preserves the standalone geometry/application ESM and declaration
+builds in `dist/`; the browser uses `browser-dist/`. No runtime dependencies are
+required by the standalone modules. Las bibliotecas independientes siguen
+compilándose en `dist/`, separadas del navegador.
 
-Choose **Memoir '44 2025 · supported subset** to edit terrain, installations and
-standard Allied/Axis units. Generic and Memoir modes retain separate working
-boards in memory. Memoir's **No additional range cap** retains intrinsic unit
-range. Memoir green checks mean range and LOS requirements are satisfied; blocked
-artillery in range has a separate **A** exemption annotation. Inspection preserves
-blocked physical LOS and the engine visibility boolean. No target is certified as
-a legal attack. **Coordinate labels** can be toggled without recalculating.
-This is inspection, not attack legality or exhaustive game compatibility. See
-[Memoir editor usage](docs/memoir-editor.md), [M3B performance](docs/m3b-performance.md)
-and [M3B completion evidence](docs/m3b-report.md).
+[Pages build, subpath checks and activation](docs/publication.md) ·
+[Draft v0.1.0 release notes / Notas de versión pendientes](docs/releases/v0.1.0.md) ·
+[Contribute / Contribuir](CONTRIBUTING.md) ·
+[Report a problem / Reportar un problema](https://github.com/dosgordosjuegan/gordoshex/issues/new/choose)
 
-### Uso en español
+## Technical documentation / Documentación técnica
 
-Ejecuta `npm run dev -- --host 127.0.0.1` después de `nvm use` y `npm ci`.
-Abre la dirección local de Vite y elige **Español** en el encabezado. Selecciona
-las reglas y un observador; haz clic o toca para editar e inspeccionar, y arrastra
-para desplazar. En Memoir se requiere una unidad observadora. La inspección separa
-alcance y línea de visión; no certifica ataques legales. Consulta la
-[guía en español](docs/release-polish.md#instrucciones-rápidas-en-español).
+[Mathematical specification](docs/specification.md) · [Exact geometry](docs/geometry.md) ·
+[Implementation/API](docs/implementation.md) · [Board and visibility API](docs/board-and-visibility.md) ·
+[Testing](docs/testing.md) · [Application architecture](docs/interactive-app.md) ·
+[Rules research and decisions](docs/rulesets/memoir44.md) · [Measured performance](docs/m3c-performance.md)
 
-The geometry entry point is `src/index.ts`; `npm run build` produces native ESM and declarations in `dist/`.
+<details>
+<summary>Development history / Historial de desarrollo</summary>
 
-```ts
-import { axial, traceSightline } from './dist/index.js';
+[M1](docs/m1-report.md) · [M2A](docs/m2a-report.md) · [M2B.2](docs/m2b2-report.md) ·
+[M3A](docs/m3a-report.md) · [M3B](docs/m3b-report.md) · [M3C](docs/m3c-report.md) ·
+[M4 publication evidence](docs/m4-report.md)
 
-const result = traceSightline(axial(0n, 0n), axial(2n, -1n), 1000n);
-if (result.status === 'complete') {
-  // Four cell contacts, five finite edge contacts, four simultaneous events.
-  console.log(result.cells, result.edges, result.events);
-}
-```
+</details>
 
-The default per-query candidate limit is `1000n`, selected after measurements; callers can override it. Rejection returns exact count/limit diagnostics without a partial result. Geometry includes every intersected lattice cell independently of board membership.
+## License and independence / Licencia e independencia
 
-See [M2A board, ruleset, visibility and scenario APIs](docs/board-and-visibility.md), the [M2A completion report](docs/m2a-report.md), [geometry implementation and public API](docs/implementation.md), [performance evidence](docs/performance.md), and the [M1 completion report](docs/m1-report.md). The persistent test oracle uses independent polygon-side intersections and an independent axial search region. No optimized traversal is introduced.
+[MIT](LICENSE). GordosHex is an independent project by Dos Gordos Juegan, with no
+affiliation with or endorsement by Days of Wonder or Asmodee. Game names identify
+ruleset compatibility only. No proprietary game artwork is included.
 
-The M2A entry point is `src/application.ts` (built `dist/application.js`). Scenario codecs take an explicit static ruleset collection; there is no dynamic plugin loader or import/export UI.
-
-The [Memoir '44 adapter](docs/rulesets/memoir44-refresh2025.md) uses `memoir44.refresh2025`, version `"1"`, empty configuration. Approved vertex/absence conventions are identified separately from official rules. Artillery keeps physical LOS and its attack exemption separate. This supports named base-core terrain and standard infantry/armor/artillery, not complete base-game compatibility or attack legality. See [verification and limitations](docs/m2b2-report.md). M3 rendering must subtract an exact local display origin before floating-point conversion.
-
-## License
-
-[MIT](LICENSE). Game names identify intended ruleset compatibility; No proprietary game assets are included.
+GordosHex es un proyecto independiente de Dos Gordos Juegan, sin afiliación ni
+respaldo de Days of Wonder o Asmodee. Los nombres identifican la compatibilidad de
+reglas; no se incluye arte propietario del juego. Código y gráficos originales
+bajo licencia MIT.

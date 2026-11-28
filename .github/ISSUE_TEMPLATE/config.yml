@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: User guide / Guía de uso
+    url: https://github.com/dosgordosjuegan/gordoshex/blob/main/docs/release-polish.md
+    about: Read supported content and calculator conventions. / Consulta el contenido compatible y las convenciones.
