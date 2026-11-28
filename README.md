@@ -8,20 +8,21 @@ Calculadora independiente y de código abierto de línea de visión y alcance pa
 juegos de mesa con hexágonos, de **Dos Gordos Juegan**. Interfaz en español e inglés,
 con diseños para escritorio y móvil; sin cuentas ni servidor de aplicación.
 
-**Public app / Aplicación pública — PENDING deployment verification / PENDIENTE de verificar el despliegue:**
+**Public app / Aplicación pública — LIVE / DISPONIBLE:**
 [https://dosgordosjuegan.github.io/gordoshex/](https://dosgordosjuegan.github.io/gordoshex/)
 
-The publication PR must be approved and merged, Pages enabled, and the live site
-verified before this link is marked available or the final v0.1.0 tag/release is
-published. La publicación requiere aprobar el PR, activar Pages y verificar el
-sitio antes de anunciarlo como disponible o crear la etiqueta y versión finales.
+Public deployment verified on 2026-11-28. The final v0.1.0 tag/GitHub release remains
+pending approval of the documentation follow-up and verification of its resulting
+main deployment. Despliegue público verificado el 28 de noviembre de 2026; la etiqueta
+y versión finales siguen pendientes de aprobar la documentación y verificar su
+despliegue en main. [Live verification / Verificación pública](docs/m4-live-report.md).
 
-![GordosHex: Memoir editor with separate range and physical LOS inspection / Editor de Memoir con alcance y línea de visión física separados](docs/screenshots/m3c-en-desktop.png)
+![GordosHex: public Memoir editor with separate range and physical LOS inspection / Editor público de Memoir con alcance y línea de visión física separados](docs/screenshots/m4-live-en-desktop.png)
 
-Actual local production-build capture, not evidence of a live deployment.
-Captura real de una compilación local; no acredita un despliegue público.
-[Spanish desktop / Escritorio en español](docs/screenshots/m3c-es-desktop.png) ·
-[Mobile / Móvil](docs/screenshots/m3c-es-mobile.png)
+Actual public-application capture from the verified deployment, not a local preview.
+Captura real de la aplicación pública verificada, no de una vista previa local.
+[Spanish desktop / Escritorio en español](docs/screenshots/m4-live-es-desktop.png) ·
+[Mobile / Móvil](docs/screenshots/m4-live-es-mobile.png)
 
 ## English
 
@@ -32,7 +33,7 @@ generic example, not a reproduction of the official Memoir battlefield.
 
 ### Quick start
 
-1. Open the app once deployment is verified, or [run it locally](#local-development--desarrollo-local). Choose English/Español in the header.
+1. Open the public app, or [run it locally](#local-development--desarrollo-local). Choose English/Español in the header.
 2. Choose a generic contact policy or **Memoir '44 2025 · supported subset**. They
    retain separate working boards in the current session.
 3. Generate a board, choose an editing mode and place obstacles or supported
@@ -113,7 +114,7 @@ oficial de Memoir.
 
 ### Inicio rápido
 
-1. Abre la aplicación cuando se verifique el despliegue, o [ejecútala localmente](#local-development--desarrollo-local). Elige Español/English en el encabezado.
+1. Abre la aplicación pública, o [ejecútala localmente](#local-development--desarrollo-local). Elige Español/English en el encabezado.
 2. Selecciona una política genérica o **Memoir '44 2025 · subconjunto compatible**.
    Cada modo conserva su propio tablero durante la sesión.
 3. Genera el tablero y elige un modo de edición para colocar obstáculos, terrenos,

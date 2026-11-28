@@ -1,5 +1,9 @@
 # M4 v0.1.0 publication preparation
 
+Historical preparation report for PR #9, before administrator activation and
+deployment. For current public status and the remaining final-release gate, see
+[the subsequent live deployment report](m4-live-report.md).
+
 PR #8 was verified at reviewed head
 `5f7335abbe1dc96f84bc86d6f4fcae168f903ea3`, with both CI runs successful, and merged
 under this task's authorization. Local main was synchronized, the merged branch

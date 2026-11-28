@@ -1,13 +1,19 @@
 # Publishing GordosHex v0.1.0
 
-**Status: prepared for review; public deployment is pending and unverified.**
-Proposed URL: <https://dosgordosjuegan.github.io/gordoshex/>.
-This document does not authorize merging the publication PR, changing repository
-settings, creating the final tag or publishing a GitHub release.
+**Status: publicly deployed and live-verified on 2026-11-28.**
+Application: <https://dosgordosjuegan.github.io/gordoshex/>.
+Deployed main commit: `2cb1b0c9d9debf571e7e4a33898be375877d1fa9`.
+[Successful deployment](https://github.com/dosgordosjuegan/gordoshex/actions/runs/46183209812) ·
+[Live verification evidence](m4-live-report.md).
 
-**Estado: preparado para revisión; despliegue público pendiente y sin verificar.**
-La aprobación de este PR y la verificación del sitio deben preceder a la etiqueta
-y versión finales. Las instrucciones de administración aparecen más abajo.
+**Estado: aplicación pública desplegada y verificada el 28 de noviembre de 2026.**
+La etiqueta y versión finales aún no se han publicado. El PR de actualización de
+estado requiere aprobación antes de fusionarse; se debe verificar su despliegue
+resultante antes de etiquetar el commit final de main.
+
+The final `v0.1.0` tag and GitHub release remain unpublished. This status-update PR
+requires approval before merging, and its resulting main deployment must be verified
+before tagging. No administrative settings were changed by the deployment task.
 
 ## Build and verification
 
@@ -118,11 +124,20 @@ for the application's pinned toolchain.
 
 ## Administrator activation checklist
 
-Read-only repository inspection on **2026-11-28** confirmed a public repository,
-`has_pages: false` and no configured Pages site (Pages API 404). No repository
-settings were changed as part of preparing this PR.
+During PR #9 preparation, Pages was disabled. The user then configured the
+repository and approved deployment. Read-only preflight on **2026-11-28** confirmed:
 
-After reviewing the concrete configuration, an administrator must:
+- Pages enabled with `build_type: workflow`, HTTPS enforced and no custom domain.
+- `github-pages` uses a custom deployment policy allowing the `main` branch only.
+- Actions enabled, with the official actions permitted. The default token remains
+  read-only; reviewed job-scoped permissions provide Pages read or Pages/OIDC write.
+- PR #9 retained reviewed head `7db4a0f4cdf2cb65343f3d8508177f43a83084f3` and both
+  successful CI runs. The authorized merge and resulting deployment succeeded.
+
+Effective job permissions were confirmed in deployment logs. No broader token grant
+or administrative setting change was made by the agent. The following checklist is
+retained for administrators setting up or restoring the site; it is no longer an
+outstanding blocker for this deployment:
 
 1. Open **Settings → Pages → Build and deployment → Source → GitHub Actions**.
    Do not select a legacy branch/folder publishing source. Leave the custom domain
@@ -140,9 +155,11 @@ After reviewing the concrete configuration, an administrator must:
 5. Inspect the successful workflow/environment URL, deployment commit and the live
    application. Complete the live checklist below before announcing availability.
 
-If Pages remains disabled, verification can pass while the configuration/deployment
-stage correctly fails. Administrator setup and approval remain publication blockers;
-local tests do not prove that the public URL is live.
+If Pages is disabled in a future setup, verification can pass while the
+configuration/deployment stage correctly fails. Local tests alone do not prove the
+public URL is live. This deployment has passed the actual public checks recorded
+in the linked report; the remaining final-release gate is the documentation PR's
+approval and verification of its resulting deployment.
 
 ### Lista de activación administrativa
 
@@ -172,16 +189,17 @@ After the approved main deployment:
 - Inspect representative desktop/mobile layouts and the channel/repository links.
   Confirm the deployment run and served asset paths correspond to the reviewed main commit.
 
-Only then update the README/notes' pending status and request/execute the separately
-authorized final `v0.1.0` tag and GitHub release using
-[the prepared bilingual notes](releases/v0.1.0.md). This PR preparation creates
-**neither a final tag nor a published release**. The final tag must identify a main commit whose deployment
-has been verified. If a follow-up README/notes commit triggers another deployment,
-verify that deployment before tagging that commit. Do not change the notes to claim
-live verification based on a local preview or a green build alone.
+The initial main deployment passed this checklist on 2026-11-28; the README and
+notes' application status are updated in the documentation follow-up PR. That PR
+must be reviewed and approved before merging. After its merge, verify the resulting
+main deployment and public application again. **Do not create the final `v0.1.0`
+tag or GitHub release before that verification.** The tag must identify the final
+verified deployed main commit. The [bilingual notes](releases/v0.1.0.md) remain
+unpublished release text until this gate is satisfied. No tag or release is created
+by opening the documentation PR.
 
-Tras el despliegue aprobado, comprueba carga de recursos, ambos idiomas, reglas
-genéricas, Memoir y Artillería, límites de alcance, enlaces y diseños de escritorio/móvil.
-Confirma el commit publicado. Solo después se actualiza el estado pendiente y se
-crean, con autorización, la etiqueta y versión finales. Una prueba local no acredita
-que el sitio público esté desplegado.
+El despliegue inicial ya superó la verificación pública: recursos, ambos idiomas,
+reglas genéricas, Memoir y Artillería, alcance, enlaces y diseños de escritorio/móvil.
+El PR de documentación necesita aprobación antes de fusionarse. Después se verifica
+su nuevo despliegue en main; solo entonces se puede etiquetar ese commit verificado
+y publicar la versión final. Una prueba local no acredita un despliegue público.
