@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "url": "https://dosgordosjuegan.github.io/gordoshex/",
+  "deployedCommit": "2cb1b0c9d9debf571e7e4a33898be375877d1fa9",
+  "reviewedPr": 9,
+  "reviewedHead": "7db4a0f4cdf2cb65343f3d8508177f43a83084f3",
+  "workflowRun": 46183209812,
+  "workflowUrl": "https://github.com/dosgordosjuegan/gordoshex/actions/runs/46183209812",
+  "deploymentId": 8134824376,
+  "deploymentSucceededAt": "2026-11-28T19:56:42Z",
+  "artifactFiles": [
+    {
+      "path": "LICENSE",
+      "status": 200,
+      "bytes": 1072,
+      "sha256": "60b0bc763e22809171e20cd258e83c0d95a1d76fcef798df0a4fa5a8e53dbd59"
+    },
+    {
+      "path": "favicon.svg",
+      "status": 200,
+      "bytes": 469,
+      "sha256": "abfb93ad74b69b77923d1f7744dae0dc7e8420783caa8b95cf17d652bf92d76c"
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 486,
+      "sha256": "525e3597448cfd591145350dff489a58557b5d8d4a35bd359bb544684214e2fa"
+    },
+    {
+      "path": "assets/index-BnY2L7YT.js",
+      "status": 200,
+      "bytes": 106024,
+      "sha256": "833506a5ff80e717898e8e97985b337fddf105680d1b2b6c4155f936841dab88"
+    },
+    {
+      "path": "assets/index-DQfsXfTQ.css",
+      "status": 200,
+      "bytes": 13614,
+      "sha256": "306b5ba3497bfdc6a0cf9a2e5ff0207768027de3f0276b53d9d70853b27afa8d"
+    }
+  ],
+  "initialLiveVerification": {
+    "url": "https://dosgordosjuegan.github.io/gordoshex/",
+    "started": "2026-11-28T19:57:03.639Z",
+    "contexts": [
+      {
+        "browser": "chromium",
+        "version": "159.0.8154.6",
+        "language": "en",
+        "result": "passed",
+        "requests": 9,
+        "layouts": ["1440x1000", "390x844", "360x740", "844x390"],
+        "orientations": ["pointy", "flat"]
+      },
+      {
+        "browser": "chromium",
+        "version": "159.0.8154.6",
+        "language": "es",
+        "result": "passed",
+        "requests": 9,
+        "layouts": ["1440x1000", "390x844", "360x740", "844x390"],
+        "orientations": ["pointy", "flat"]
+      },
+      {
+        "browser": "firefox",
+        "version": "159.0",
+        "language": "en",
+        "result": "passed",
+        "requests": 10,
+        "layouts": ["1440x1000", "390x844", "360x740", "844x390"],
+        "orientations": ["pointy", "flat"]
+      },
+      {
+        "browser": "firefox",
+        "version": "159.0",
+        "language": "es",
+        "result": "passed",
+        "requests": 10,
+        "layouts": ["1440x1000", "390x844", "360x740", "844x390"],
+        "orientations": ["pointy", "flat"]
+      },
+      {
+        "browser": "webkit",
+        "version": "27.2",
+        "language": "en",
+        "result": "passed",
+        "requests": 9,
+        "layouts": ["1440x1000", "390x844", "360x740", "844x390"],
+        "orientations": ["pointy", "flat"]
+      },
+      {
+        "browser": "webkit",
+        "language": "es",
+        "profile": "touch",
+        "result": "passed",
+        "checks": ["actual touchscreen tap edits once"]
+      }
+    ],
+    "errors": [
+      {
+        "browser": "webkit",
+        "language": "es",
+        "error": "TimeoutError: apiRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - \u2192 GET https://dosgordosjuegan.github.io/gordoshex/assets/index-BnY2L7YT.js\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n"
+      },
+      {
+        "browser": "chromium",
+        "profile": "touch",
+        "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://dosgordosjuegan.github.io/gordoshex/\", waiting until \"load\"\u001b[22m\n"
+      }
+    ],
+    "completed": "2026-11-28T19:59:41.196Z"
+  },
+  "targetedRecheck": {
+    "url": "https://dosgordosjuegan.github.io/gordoshex/",
+    "started": "2026-11-28T20:04:01.671Z",
+    "contexts": [
+      {
+        "browser": "webkit",
+        "version": "27.2",
+        "language": "es",
+        "result": "passed",
+        "requests": 9,
+        "layouts": ["1440x1000", "390x844", "360x740", "844x390"],
+        "orientations": ["pointy", "flat"]
+      },
+      {
+        "browser": "chromium",
+        "language": "es",
+        "profile": "touch",
+        "result": "passed",
+        "checks": [
+          "CDP touchscreen drag does not edit",
+          "actual touchscreen tap edits once"
+        ]
+      }
+    ],
+    "errors": [],
+    "completed": "2026-11-28T20:04:23.769Z"
+  },
+  "finalTagCreated": false,
+  "githubReleasePublished": false
+}
