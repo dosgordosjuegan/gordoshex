@@ -10,7 +10,7 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      testMatch: 'release.spec.ts',
+      testMatch: ['release.spec.ts', 'svg-focus.spec.ts'],
       use: { browserName: 'webkit' },
     },
   ],
