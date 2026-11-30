@@ -1,8 +1,14 @@
 # Mobile SVG focus correction
 
-Status: proposed fix for review. **Physical Android acceptance is pending in both
-Chrome and DuckDuckGo.** Do not merge, deploy or tag v0.1.1 before that acceptance.
-This branch does not change the published v0.1.0 application or its version.
+Status: **physical-device acceptance reported by the user on 2026-11-30 in
+both Chrome and DuckDuckGo on the affected Android phone**. The oversized artifact
+has disappeared; touch editing and panning work correctly. PR #11 was technically
+reviewed and accepted at `e2514e7865f4db85fae82402175139f02cfab45c`, then merged
+under the user's authorization.
+
+The separate v0.1.1 release-preparation PR still requires review/approval before
+merging. Tagging and publication follow verification of its deployed main commit.
+See [v0.1.1 notes](../releases/v0.1.1.md) and [release procedure](../publication.md).
 
 ## Report and investigation
 
@@ -10,8 +16,9 @@ On a physical Android phone, the user observed an oversized persistent yellow/or
 shape with a white surrounding area after selecting/editing a hexagon in an apparent
 DuckDuckGo browser. Chrome on the same phone instead showed a large ochre rectangle
 matching the application's `#c37a1b` focus color. The shape persisted after release
-and disappeared when focus moved outside the board. Exact phone, Android and browser
-versions remain to be recorded during physical acceptance.
+and disappeared when focus moved outside the board. Phone model, Android version
+and exact browser versions were not supplied with the acceptance report and remain
+unknown; none are inferred from the emulation presets.
 
 Three explanations were considered, in order:
 
@@ -156,42 +163,27 @@ emulation cannot certify the phone's GPU/WebView/browser-specific rendering.
 There is no new performance claim; existing benchmark reports remain records of
 their measured source snapshots.
 
-## Required physical Android acceptance before merge
+## User-reported physical Android acceptance
 
-Use **both Chrome and DuckDuckGo on the affected Android phone**. Record phone model,
-Android version, full browser/app version, browser zoom/font settings and the exact PR
-head. All rows below are currently **NOT RUN** on physical hardware.
+On **2026-11-30**, the user confirmed that PR #11 passed technical review and
+physical-device acceptance at the exact reviewed head above:
 
-The unmerged branch can be tested over the local network without publishing it:
+| Reported observation                                   | Chrome on the affected Android phone | DuckDuckGo on the affected Android phone |
+| ------------------------------------------------------ | ------------------------------------ | ---------------------------------------- |
+| Oversized yellow/orange focus artifact has disappeared | Confirmed by user                    | Confirmed by user                        |
+| Touch editing works correctly                          | Confirmed by user                    | Confirmed by user                        |
+| Panning works correctly                                | Confirmed by user                    | Confirmed by user                        |
 
-```sh
-git fetch origin
-git switch fix/mobile-svg-focus
-nvm use
-npm ci
-npm run dev -- --host 0.0.0.0
-```
+This is the user's physical-device evidence, distinct from the automated emulation
+and computed-style checks recorded above. The phone model, Android version, browser
+versions, display settings and individual orientation/zoom/test-case breakdown were
+not supplied. Do not present those details as independently measured or mark an
+unreported detailed matrix as tested. The user's overall acceptance authorizes the
+fix merge; broader device/browser coverage and manual screen-reader verification
+remain outside this report.
 
-On the same trusted local network, open Vite's printed network address on the phone.
-If the computer's firewall blocks it, allow the chosen local development port for
-that network. This is local development, not a Pages deployment. Stop Vite afterward.
-
-| Physical acceptance                                                          | Chrome Android | DuckDuckGo Android |
-| ---------------------------------------------------------------------------- | -------------- | ------------------ |
-| Generic and Memoir, both orientations, Fit / zoom in / zoom out              | NOT RUN        | NOT RUN            |
-| Repeated select/edit taps; no huge rectangle/disk/white region after release | NOT RUN        | NOT RUN            |
-| No artifact reappears after pending evaluation finishes                      | NOT RUN        | NOT RUN            |
-| Generic obstacle stacking and shared-edge selection                          | NOT RUN        | NOT RUN            |
-| Unit placement/replacement and terrain replacement preserve other layers     | NOT RUN        | NOT RUN            |
-| Drag from occupied/frontier cells pans without editing; next tap works       | NOT RUN        | NOT RUN            |
-| Focus moves to a control and back; cell/edge indicators stay local           | NOT RUN        | NOT RUN            |
-
-Capture the corrected focused board immediately after activation and after the
-batch completes, at representative zooms. With Android remote inspection where
-available, inspect the actually focused SVG identity: `outline-style` should be
-`none`, its polygon/edge stroke should remain visible, and normal controls/root
-should retain their keyboard focus outline. Record remaining differences rather
-than assuming desktop emulation establishes physical acceptance.
-
-Review and acceptance in both Android browsers are the release gate. No merge, deployment,
-version bump or v0.1.1 tag is performed by this task.
+The user also confirmed that **two-finger pinch-to-zoom remains unsupported**. This
+is an existing limitation, not a regression. Use the existing +/− zoom controls;
+[backlog B01](../backlog.md#b01--two-finger-pinch-to-zoom) records the future enhancement.
+It is not implemented in v0.1.1. Pointer handling and native tap highlighting remain
+unchanged by this patch.

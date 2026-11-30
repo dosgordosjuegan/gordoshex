@@ -125,10 +125,15 @@ do not import language resources.
   Desktop side controls scroll independently so painting does not move the board
   out of view. The board remains responsive in portrait and landscape.
 
-This is verified behavior, **not a claim of WCAG compliance**. Manual screen-reader
-sessions, all assistive technologies, physical touch devices, low-vision workflows
-and every browser/OS combination remain unverified. Playwright WebKit is not a
-claim of exhaustive Safari/iOS testing. Firefox touch emulation is unavailable in
+This is verified behavior, **not a claim of WCAG compliance**. The user reported
+physical acceptance of the focus fix, touch editing and panning on one Android
+phone in Chrome and DuckDuckGo on 2026-11-30; device/browser versions were not supplied.
+Broader physical-device coverage, manual screen-reader sessions, other assistive
+technologies, low-vision workflows and every browser/OS combination remain unverified.
+Two-finger pinch-to-zoom remains unsupported; use +/−. It is recorded as
+[future enhancement B01](backlog.md#b01--two-finger-pinch-to-zoom), not implemented in v0.1.1.
+
+Playwright WebKit is not a claim of exhaustive Safari/iOS testing. Firefox touch emulation is unavailable in
 Playwright; its keyboard/mouse/mobile-layout workflows are still tested.
 
 ## Cooperative evaluation and limits
