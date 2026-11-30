@@ -1,19 +1,23 @@
-# Publishing GordosHex v0.1.0
+# Publishing GordosHex
 
-**Status: publicly deployed and live-verified on 2026-11-28.**
 Application: <https://dosgordosjuegan.github.io/gordoshex/>.
-Deployed main commit: `2cb1b0c9d9debf571e7e4a33898be375877d1fa9`.
-[Successful deployment](https://github.com/dosgordosjuegan/gordoshex/actions/runs/46183209812) ·
-[Live verification evidence](m4-live-report.md).
+[v0.1.0 is published](https://github.com/dosgordosjuegan/gordoshex/releases/tag/v0.1.0).
+Its final tagged commit is `d35895f44069a33b8f8d6222ea2938618ac08b88`;
+[initial live evidence](m4-live-report.md) remains a historical record.
 
-**Estado: aplicación pública desplegada y verificada el 28 de noviembre de 2026.**
-La etiqueta y versión finales aún no se han publicado. El PR de actualización de
-estado requiere aprobación antes de fusionarse; se debe verificar su despliegue
-resultante antes de etiquetar el commit final de main.
+**v0.1.1: release preparation for review; no tag or GitHub release yet.**
+The user accepted the Android focus fix in Chrome and DuckDuckGo on 2026-11-30,
+confirmed touch editing/panning, and authorized PR #11's merge at its reviewed head.
+The separate release-preparation PR must be approved before merging. Verify its
+resulting main Pages deployment and public application before tagging that final
+main commit and publishing the [bilingual v0.1.1 notes](releases/v0.1.1.md).
 
-The final `v0.1.0` tag and GitHub release remain unpublished. This status-update PR
-requires approval before merging, and its resulting main deployment must be verified
-before tagging. No administrative settings were changed by the deployment task.
+**v0.1.1: preparación para revisión; aún sin etiqueta ni versión publicada.**
+El usuario aceptó la corrección en Chrome y DuckDuckGo para Android y confirmó
+edición táctil/desplazamiento. El PR de preparación requiere aprobación antes de
+fusionarse; después se verifican su despliegue en main y la aplicación pública antes
+de etiquetar ese commit y publicar la versión. No se han proporcionado modelo de
+teléfono ni versiones de Android o navegadores.
 
 ## Build and verification
 
@@ -36,7 +40,8 @@ npx playwright test --config playwright.pages.config.ts
 `npm run check` includes strict types, all unit/property/oracle tests, lint,
 formatting and the standalone geometry/application build. `dist/` remains separate
 from the browser's `browser-dist/`; neither tests nor libraries are uploaded as a
-website. `package.json` and both root package-lock version fields remain **0.1.0**.
+website. `package.json` and both root package-lock version fields are **0.1.1** in this
+release-preparation branch. The Pages version fixture checks all three exactly.
 `private: true` prevents accidental npm publication; the repository is public and
 MIT-licensed. The original MIT license is copied unchanged into the Pages artifact.
 
@@ -189,17 +194,30 @@ After the approved main deployment:
 - Inspect representative desktop/mobile layouts and the channel/repository links.
   Confirm the deployment run and served asset paths correspond to the reviewed main commit.
 
-The initial main deployment passed this checklist on 2026-11-28; the README and
-notes' application status are updated in the documentation follow-up PR. That PR
-must be reviewed and approved before merging. After its merge, verify the resulting
-main deployment and public application again. **Do not create the final `v0.1.0`
-tag or GitHub release before that verification.** The tag must identify the final
-verified deployed main commit. The [bilingual notes](releases/v0.1.0.md) remain
-unpublished release text until this gate is satisfied. No tag or release is created
-by opening the documentation PR.
+For v0.1.1, the physical acceptance of PR #11 is already recorded in
+[the focus diagnosis](fixes/mobile-svg-focus.md); do not confuse that report with
+verification of a subsequently deployed release commit. The release-preparation PR
+still requires approval. After its merge:
 
-El despliegue inicial ya superó la verificación pública: recursos, ambos idiomas,
-reglas genéricas, Memoir y Artillería, alcance, enlaces y diseños de escritorio/móvil.
-El PR de documentación necesita aprobación antes de fusionarse. Después se verifica
-su nuevo despliegue en main; solo entonces se puede etiquetar ese commit verificado
-y publicar la versión final. Una prueba local no acredita un despliegue público.
+1. Verify the exact final main commit's successful Pages workflow and environment
+   deployment. Confirm every served application file matches that workflow's artifact.
+2. Repeat the public checklist above, including both languages and generic/Memoir
+   workflows. Stop before tagging or publishing if verification fails.
+3. Create `v0.1.1` at that verified deployed main commit, then publish the bilingual
+   notes with their preparation title/preamble removed from the published text.
+   Resolve repository-relative links against the tagged source for the release page.
+4. Verify the remote tag target, non-draft release URL, public app and deployed SHA.
+
+These are future gated actions; opening the preparation PR creates no tag or release.
+No extra documentation PR is required by this procedure after an approved release
+preparation merge. Preserve the MIT license and scope; do not change Pages settings
+or broaden workflow permissions as part of release preparation.
+
+Para v0.1.1, la aceptación física de PR #11 ya está documentada. Falta aprobar el PR
+de preparación; después se verifican su despliegue y los archivos públicos, se repiten
+los flujos en ambos idiomas y solo entonces se etiqueta el commit de main verificado
+y se publica la versión bilingüe sin texto de borrador. Si falla la verificación,
+no se crea la etiqueta ni la versión. Se comprueban al final etiqueta, URL y commit.
+
+Two-finger pinch-to-zoom remains an existing limitation and [backlog B01](backlog.md#b01--two-finger-pinch-to-zoom),
+not a v0.1.1 regression or implementation task. Use +/− zoom controls.

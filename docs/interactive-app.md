@@ -33,8 +33,11 @@ Vite is pinned to **8.4.0**, compatible with the pinned Node version; see
 [Vite's Node requirements](https://vite.dev/guide/). Browser tests use development-only
 **@playwright/test 1.65.1** and its pinned Chromium distribution. The browser build
 target is ES2022 with native BigInt, SVG, pointer events and standard DOM APIs.
-Chromium desktop/mobile viewport behavior is verified; Firefox, Safari, physical
-touch devices and a complete assistive-technology matrix remain unverified.
+Current automated browser coverage is recorded in [M3C](release-polish.md).
+The user accepted the Android focus fix, touch editing and panning in Chrome and
+DuckDuckGo on the affected phone; [the acceptance report](fixes/mobile-svg-focus.md)
+distinguishes this from emulation. Phone/OS/browser versions were not supplied;
+broader physical-device and assistive-technology coverage remains unverified.
 
 The initial board is a generic 13 × 9 staggered-row set with observer `(0,0)`,
 target `(2,0)` and one obstacle at `(1,0)` to demonstrate blocking. It does not

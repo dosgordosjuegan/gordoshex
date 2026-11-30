@@ -69,10 +69,10 @@ for (const language of ['en', 'es'] as const)
       const lock: unknown = JSON.parse(
         readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'),
       );
-      expect(manifest).toMatchObject({ version: '0.1.0' });
+      expect(manifest).toMatchObject({ version: '0.1.1' });
       expect(lock).toMatchObject({
-        version: '0.1.0',
-        packages: { '': { version: '0.1.0' } },
+        version: '0.1.1',
+        packages: { '': { version: '0.1.1' } },
       });
       await page.goto(prefix + 'index.html');
       await settled(page);

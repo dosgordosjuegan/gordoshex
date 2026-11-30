@@ -1,4 +1,4 @@
-# GordosHex v0.1.0
+# GordosHex v0.1.1
 
 An independent, open-source line-of-sight and range calculator for hexagonal
 tabletop games, by **[Dos Gordos Juegan](https://www.youtube.com/@DosGordosJuegan)**.
@@ -11,11 +11,14 @@ con diseños para escritorio y móvil; sin cuentas ni servidor de aplicación.
 **Public app / Aplicación pública — LIVE / DISPONIBLE:**
 [https://dosgordosjuegan.github.io/gordoshex/](https://dosgordosjuegan.github.io/gordoshex/)
 
-Public deployment verified on 2026-11-28. The final v0.1.0 tag/GitHub release remains
-pending approval of the documentation follow-up and verification of its resulting
-main deployment. Despliegue público verificado el 28 de noviembre de 2026; la etiqueta
-y versión finales siguen pendientes de aprobar la documentación y verificar su
-despliegue en main. [Live verification / Verificación pública](docs/m4-live-report.md).
+The v0.1.1 patch is prepared for review after user acceptance of the Android focus
+fix in Chrome and DuckDuckGo. Publication requires approval of the release-preparation
+PR and verification of its resulting main deployment. [Published releases](https://github.com/dosgordosjuegan/gordoshex/releases) ·
+[v0.1.1 notes](docs/releases/v0.1.1.md) · [Android acceptance](docs/fixes/mobile-svg-focus.md).
+
+El parche v0.1.1 está preparado para revisión tras la aceptación del usuario en
+Chrome y DuckDuckGo para Android. La publicación requiere aprobar el PR de preparación
+y verificar su despliegue en main. [Versiones publicadas](https://github.com/dosgordosjuegan/gordoshex/releases).
 
 ![GordosHex: public Memoir editor with separate range and physical LOS inspection / Editor público de Memoir con alcance y línea de visión física separados](docs/screenshots/m4-live-en-desktop.png)
 
@@ -98,9 +101,13 @@ are gray without a prominent exemption badge. Invalid/failed results are diagnos
 - The browser admits at most 512 existing cells, with separate exact candidate
   limits. Large populated boards can take seconds. Progress/cancellation improve
   input opportunities, but individual queries and final rendering still pause.
+- Two-finger pinch-to-zoom is not supported; use the +/− controls. This existing
+  limitation is a [future enhancement](docs/backlog.md#b01--two-finger-pinch-to-zoom).
 - Desktop/mobile layouts and modern Chromium, Firefox and Playwright WebKit are
-  tested. Physical devices and manual screen-reader coverage remain unverified;
-  no formal accessibility-compliance claim is made. Zoom in for precise touch editing.
+  tested. The user accepted the focus fix, touch editing and panning on one Android
+  phone in Chrome and DuckDuckGo; device/browser versions were not supplied. Broader
+  physical-device and manual screen-reader coverage remain unverified; no formal
+  accessibility-compliance claim is made. Zoom in for precise touch editing.
 
 [Detailed user guide](docs/release-polish.md) · [Memoir editor guide](docs/memoir-editor.md)
 
@@ -184,10 +191,14 @@ resultados no válidos o fallidos conservan su estado de diagnóstico.
 - El navegador admite hasta 512 casillas existentes, con límites independientes de
   candidatos exactos. Un tablero grande puede tardar segundos. Hay progreso y
   cancelación, pero una consulta individual o el renderizado final aún puede pausar la interfaz.
+- No se admite el zoom con dos dedos; usa los controles +/−. Es una limitación
+  existente y una [mejora futura](docs/backlog.md#b01--two-finger-pinch-to-zoom).
 - Se prueban diseños de escritorio/móvil y Chromium, Firefox y Playwright WebKit
-  modernos. No se han verificado dispositivos físicos ni sesiones manuales con
-  lectores de pantalla; no se afirma cumplimiento formal de accesibilidad.
-  Acerca el zoom para editar con precisión mediante gestos táctiles.
+  modernos. El usuario aceptó la corrección de enfoque, la edición táctil y el
+  desplazamiento en un teléfono Android con Chrome y DuckDuckGo; no proporcionó
+  versiones del dispositivo o navegadores. No se han verificado otros dispositivos
+  ni sesiones manuales con lectores de pantalla; no se afirma cumplimiento formal
+  de accesibilidad. Acerca el zoom para editar con precisión.
 
 [Guía de uso en español](docs/release-polish.md#instrucciones-rápidas-en-español) ·
 [Guía del editor de Memoir](docs/memoir-editor.md)
@@ -218,7 +229,7 @@ required by the standalone modules. Las bibliotecas independientes siguen
 compilándose en `dist/`, separadas del navegador.
 
 [Pages build, subpath checks and activation](docs/publication.md) ·
-[Draft v0.1.0 release notes / Notas de versión pendientes](docs/releases/v0.1.0.md) ·
+[Prepared v0.1.1 notes / Notas de v0.1.1 preparadas](docs/releases/v0.1.1.md) ·
 [Contribute / Contribuir](CONTRIBUTING.md) ·
 [Report a problem / Reportar un problema](https://github.com/dosgordosjuegan/gordoshex/issues/new/choose)
 
