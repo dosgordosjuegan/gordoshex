@@ -832,6 +832,11 @@ label {
 .board-area {
   min-width: 0;
 }
+/* SVG outlines can scale in lattice units; cells/edges use their stroke indicators. */
+#board [data-cell]:focus,
+#board [data-edge]:focus {
+  outline: none;
+}
 #board:focus-visible {
   outline: 3px solid #925507;
   outline-offset: -4px;
